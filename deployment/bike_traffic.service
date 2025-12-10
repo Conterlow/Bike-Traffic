@@ -1,0 +1,28 @@
+[Unit]
+Description=Telegram bot "Bike Traffic" (Seattle bike traffic predictor)
+After=network.target
+
+[Service]
+# Под каким пользователем крутится бот
+# Если ты всё делаешь под root — оставляй root
+User=root
+Group=root
+
+# Путь к корню проекта НА СЕРВЕРЕ
+WorkingDirectory=/home/root/bike-traffic
+
+# СЮДА ВСТАВЛЯЕШЬ РЕАЛЬНЫЙ ТОКЕН БОТА ОТ BotFather
+# БЕЗ кавычек, просто строка
+Environment=TELEGRAM_BOT_TOKEN=PUT_TOKEN_HERE
+
+# Путь к python из виртуального окружения
+# и точка входа: bot/bot.py
+ExecStart=/home/root/bike-traffic/.venv/bin/python bot/bot.py
+
+# Перезапуск при падении
+Restart=on-failure
+RestartSec=5
+Type=simple
+
+[Install]
+WantedBy=multi-user.target
